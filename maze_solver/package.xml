@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>maze_solver</name>
+  <version>1.0.0</version>
+  <description>Vision-based maze solving for TurtleBot3: LiDAR PD wall following, topological waypoint graph, A* planning, HSV goal detection.</description>
+  <maintainer email="369422507+melani-arakkal-lazar@users.noreply.github.com">Melani Arakkal Lazar</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

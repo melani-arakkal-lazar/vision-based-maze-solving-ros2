@@ -17,7 +17,7 @@ Navigate a previously unmapped maze reliably and fast, without the training over
 ## Tools
 ROS 2 · TurtleBot3 · Gazebo · Cartographer SLAM · LiDAR · OpenCV · Python
 
-## Results (30 Gazebo runs)
+## Results from the original project report (30 Gazebo runs)
 | Metric | Grid A* | DWA | TD3 | **This system** |
 |---|---|---|---|---|
 | Avg. planning time (s) | 1.42 ± 0.15 | 0.28 ± 0.08 | 0.08 ± 0.02 | **0.04 ± 0.005** |
@@ -29,7 +29,40 @@ ROS 2 · TurtleBot3 · Gazebo · Cartographer SLAM · LiDAR · OpenCV · Python
 - Search space reduced by more than 99.99% (24 ± 4 graph nodes vs. 40,000 grid cells)
 - Zero deadlocks across 30 runs
 
-## Source code
-ROS 2 packages and launch files: [silpa-nk/case-study](https://github.com/silpa-nk/case-study)
+## Code
+A clean reimplementation (2026) of the method above as a ROS 2 Python package, written with AI assistance. It is not the originally submitted code, and the table above comes from the original report, not from this code.
+
+```
+maze_solver/maze_solver/wall_follower.py      LiDAR sectors + PD wall-following controller
+maze_solver/maze_solver/junction_detector.py  junction / dead-end detection from open scan directions
+maze_solver/maze_solver/topo_graph.py         waypoint graph, Bresenham line of sight, A*
+maze_solver/maze_solver/goal_detector.py      OpenCV HSV goal detection
+maze_solver/maze_solver/mission_node.py       ROS 2 node with the mission state machine
+maze_solver/test/                             unit tests for all non-ROS logic
+benchmark/graph_vs_grid.py                    graph A* vs grid A* timing on random mazes
+```
+
+### How it works
+1. **EXPLORE:** the robot follows the right-hand wall with a PD controller on LiDAR distances. Wherever three or more directions are open (or at a dead end) it stores a waypoint.
+2. **APPROACH:** when the camera sees the blue goal (HSV mask, largest blob), it steers to centre the blob and drives until the blob fills enough of the image.
+3. **PLAN:** waypoints are connected wherever the straight line between them is free in the Cartographer map (Bresenham line of sight), and A* finds the shortest route back to the start on this small graph.
+4. **EXECUTE:** the robot drives waypoint to waypoint along that path.
+
+### Run (ROS 2 Humble, TurtleBot3)
+```bash
+cd ~/ros2_ws/src && git clone https://github.com/melani-arakkal-lazar/vision-based-maze-solving-ros2
+cd ~/ros2_ws && colcon build --packages-select maze_solver && source install/setup.bash
+export TURTLEBOT3_MODEL=burger_cam
+ros2 launch turtlebot3_gazebo <maze_world>.launch.py
+ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=True
+ros2 launch maze_solver maze.launch.py
+```
+
+### Tests and benchmark (no ROS needed)
+```bash
+cd maze_solver && python -m pytest test && cd ..
+python benchmark/graph_vs_grid.py --size 25 --runs 30
+```
+Benchmark output from this code on 30 random 25×25 mazes: graph A* 0.24 ms vs grid A* 0.60 ms (about 2.5× faster), because the graph has about 430 waypoint nodes instead of about 1,250 free cells. Random mazes have many junctions; the gain grows with longer corridors.
 
 *M.Sc. Intelligent Robotics, Deggendorf Institute of Technology (Campus Cham), 2026*
