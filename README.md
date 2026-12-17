@@ -1,11 +1,27 @@
-# Vision-Based Maze Solving with AI Path Planning (ROS 2)
+<p align="center"><img src="assets/banner.svg" alt="Vision-Based Maze Solving" width="100%"></p>
 
-Autonomous navigation of a TurtleBot3 through an unknown maze in ROS 2 and Gazebo, combining LiDAR-based reactive control, SLAM mapping, graph-based A* planning and camera-based goal detection.
+> Autonomous navigation of a TurtleBot3 through an unknown maze in ROS 2 and Gazebo, combining LiDAR-based reactive control, SLAM mapping, graph-based A* planning and camera-based goal detection.
 
-## Goal
+<p align="center"><img src="assets/maze-demo.gif" alt="TurtleBot3 driving through the lab maze" width="520"><br><sub>The real TurtleBot3 in the lab maze (2× speed)</sub></p>
+
+## 🎯 The challenge
 Navigate a previously unmapped maze reliably and fast, without the training overhead and instability of learning-based planners.
 
-## Methods
+## 🧠 How the robot thinks
+
+```mermaid
+flowchart LR
+    L[LiDAR scan] --> W[PD wall following]
+    W --> J[Junction detection]
+    J --> G[Topological graph]
+    S[Cartographer SLAM] --> G
+    G --> A[A* planner]
+    C[Camera] --> O[OpenCV goal check]
+    A --> F{Mission state machine}
+    O --> F
+    F --> M[cmd_vel to TurtleBot3]
+```
+
 - **Reactive control:** LiDAR-driven PD wall-following controller for exploring unknown corridors.
 - **Dynamic waypoint discovery:** junctions detected from discontinuities in LiDAR range variance become topological graph nodes.
 - **Mapping:** Cartographer SLAM builds an OccupancyGrid during exploration.
@@ -14,10 +30,10 @@ Navigate a previously unmapped maze reliably and fast, without the training over
 - **Perception:** OpenCV node with HSV colour segmentation on `/camera/image_raw` confirms the goal.
 - **Mission logic:** finite state machine decoupling high-level mission logic from low-level control.
 
-## Tools
+## 🧰 Stack
 ROS 2 · TurtleBot3 · Gazebo · Cartographer SLAM · LiDAR · OpenCV · Python
 
-## Results from the original project report (30 Gazebo runs)
+## 📊 Results from the original project report (30 Gazebo runs)
 | Metric | Grid A* | DWA | TD3 | **This system** |
 |---|---|---|---|---|
 | Avg. planning time (s) | 1.42 ± 0.15 | 0.28 ± 0.08 | 0.08 ± 0.02 | **0.04 ± 0.005** |
@@ -29,7 +45,7 @@ ROS 2 · TurtleBot3 · Gazebo · Cartographer SLAM · LiDAR · OpenCV · Python
 - Search space reduced by more than 99.99% (24 ± 4 graph nodes vs. 40,000 grid cells)
 - Zero deadlocks across 30 runs
 
-## Code
+## 💻 Code
 A clean reimplementation (2026) of the method above as a ROS 2 Python package, written with AI assistance. It is not the originally submitted code, and the table above comes from the original report, not from this code.
 
 ```
