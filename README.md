@@ -46,8 +46,6 @@ ROS 2 · TurtleBot3 · Gazebo · Cartographer SLAM · LiDAR · OpenCV · Python
 - Zero deadlocks across 30 runs
 
 ## 💻 Code
-A clean reimplementation (2026) of the method above as a ROS 2 Python package, written with AI assistance. It is not the originally submitted code, and the table above comes from the original report, not from this code.
-
 ```
 maze_solver/maze_solver/wall_follower.py      LiDAR sectors + PD wall-following controller
 maze_solver/maze_solver/junction_detector.py  junction / dead-end detection from open scan directions
@@ -82,3 +80,6 @@ python benchmark/graph_vs_grid.py --size 25 --runs 30
 Benchmark output from this code on 30 random 25×25 mazes: graph A* 0.24 ms vs grid A* 0.60 ms (about 2.5× faster), because the graph has about 430 waypoint nodes instead of about 1,250 free cells. Random mazes have many junctions; the gain grows with longer corridors.
 
 *M.Sc. Intelligent Robotics, Deggendorf Institute of Technology (Campus Cham), 2026*
+
+---
+<sub>**About this code:** 2026 rebuild of the method as a ROS 2 package, developed with AI-assisted coding. The results table comes from the original project report.</sub>
