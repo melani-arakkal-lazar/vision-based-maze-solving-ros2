@@ -41,9 +41,9 @@ ROS 2 · TurtleBot3 · Gazebo · Cartographer SLAM · LiDAR · OpenCV · Python
 | Total rotation (rad) | 18.4 ± 1.1 | 24.6 ± 2.8 | 32.1 ± 4.5 | **12.2 ± 0.6** |
 | Deadlocks | 0 | 4 | 8 | **0** |
 
-- Sub-50 ms path planning, about 35× faster than grid-based A*
+- Sub-50 ms path planning, about 35× faster than grid-based A* (Gazebo simulation)
 - Search space reduced by more than 99.99% (24 ± 4 graph nodes vs. 40,000 grid cells)
-- Zero deadlocks across 30 runs
+- Zero deadlocks across 30 simulation runs (Gazebo)
 
 ## 💻 Code
 ```
